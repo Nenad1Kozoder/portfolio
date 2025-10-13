@@ -32,6 +32,8 @@ $transition: all 0.2s ease-in-out;
   margin-top: 64px;
   gap: 40px;
   position: relative;
+  display: grid;
+  grid-template-columns: 22% 1fr;
   width: 100%;
 
   @include mobile {
@@ -53,6 +55,7 @@ $transition: all 0.2s ease-in-out;
     height: 40px;
     border-radius: 8px;
   }
+
   span {
     font-size: 12px;
     color: var(--red-color);
@@ -60,17 +63,8 @@ $transition: all 0.2s ease-in-out;
 }
 
 .projectNav {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 25%;
-  z-index: 200;
 
-  @include mobile-portrait {
-    position: relative;
-    width: 100%;
-    margin-bottom: 32px;
-  }
+  grid-column: 1;
 }
 
 .list {
@@ -144,66 +138,37 @@ $transition: all 0.2s ease-in-out;
   }
 }
 
-.projectContent {
-  display: flex;
-  flex-direction: column;
+.sceneHoder {
+  grid-column: 2;
+}
 
-  .projectTabs {
+.projectData {
+  grid-column: 1/-1;
+}
+
+.dataHolder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  grid-column: 1/ span 2;
+
+  &.projectDataGrid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    width: 60%;
-    align-self: flex-end;
+    grid-template-columns: 50% 50%;
 
     @include mobile-portrait {
-      width: 100%;
-    }
-
-    .tabButton {
-      width: 100%;
-      min-height: 40px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: rgba(255, 255, 255, 0.2);
-      cursor: pointer;
-      border: 1px solid var(--white-color);
-      color: var(--white-color);
-      font-size: 16px;
-      font-weight: 700;
-      transition: $transition;
-      font-family: var(--font-roboto-mono);
-      border-radius: 8px;
-
-      &.tabButtonActive,
-      &:hover {
-        background: rgba(255, 255, 255, 0.5);
-      }
+      grid-template-columns: 1fr;
     }
   }
-  .dataHolder {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
 
-    &.projectDataGrid {
-      display: grid;
-      grid-template-columns: 50% 50%;
-
-      @include mobile-portrait {
-        grid-template-columns: 1fr;
-      }
+  .lighthouse {
+    h4 {
+      margin-bottom: 16px;
     }
 
-    .lighthouse {
-      h4 {
-        margin-bottom: 16px;
-      }
-
-      .imageHolder {
-        position: relative;
-        aspect-ratio: 600/225;
-      }
+    .imageHolder {
+      position: relative;
+      aspect-ratio: 600/225;
     }
   }
 }
@@ -234,6 +199,7 @@ $transition: all 0.2s ease-in-out;
     font-family: var(--font-poppins);
     font-weight: 700;
   }
+
   a {
     transition: all 0.2s ease-in-out;
 
