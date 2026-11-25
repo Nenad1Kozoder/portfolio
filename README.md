@@ -1,8 +1,8 @@
 # Nenad Kozoder – Portfolio
 
-Source code for my personal portfolio site: **[nenad-kozoder.rs](https://nenad-kozoder.rs)**.
+Source code for an **earlier version** of my personal portfolio site. The current site at **[nenad-kozoder.rs](https://nenad-kozoder.rs)** has since moved to a Next.js + Payload CMS setup.
 
-An interactive single-page portfolio with a 3D device scene, animated sections and a services page. It is built as a fully static Next.js export and deployed automatically through GitHub Actions.
+This version is an interactive single-page portfolio with a 3D device scene, animated sections and a services page. It is built as a fully static Next.js export and deployed automatically through GitHub Actions.
 
 ## Highlights
 
@@ -33,7 +33,7 @@ store/                     # Redux Toolkit store and slices
 
 ## Deployment
 
-Every push to `main` runs the **Build & Deploy** workflow (`.github/workflows/nextjs.yml`):
+While this version was live, every push to `main` ran the **Build & Deploy** workflow (`.github/workflows/nextjs.yml`):
 
 1. `npm ci` and `npm run build` (static export to `out/`)
 2. The output is pushed to [`portfolio-build`](https://github.com/Nenad1Kozoder/portfolio-build)
